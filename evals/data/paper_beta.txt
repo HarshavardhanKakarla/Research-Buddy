@@ -1,0 +1,11 @@
+Synthetic evaluation paper Beta
+
+Methods
+The study used 80 technical-support questions and reported Recall@5 of 0.76.
+It compared dense-vector retrieval with a keyword baseline. These measurements
+are synthetic examples created only to test this software.
+
+Results
+The vector configuration improved retrieval for paraphrased questions in this
+synthetic evaluation. The experiment did not assess clinical information,
+medical outcomes, or treatment recommendations.

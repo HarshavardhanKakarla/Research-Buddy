@@ -1,0 +1,44 @@
+{
+  "documents": [
+    "data/paper_alpha.txt",
+    "data/paper_beta.txt"
+  ],
+  "cases": [
+    {
+      "name": "hybrid-method",
+      "question": "How does the first study combine retrieval methods?",
+      "mode": "bullets",
+      "reference_answer": "It combines BM25 keyword search with dense-vector similarity.",
+      "expected_evidence": [
+        "Hybrid retrieval combines BM25 keyword search with dense-vector similarity."
+      ]
+    },
+    {
+      "name": "alpha-result",
+      "question": "How many questions were in the first study and what was its Recall@5?",
+      "mode": "auto",
+      "reference_answer": "The pilot used 120 questions and reported Recall@5 of 0.82.",
+      "expected_evidence": [
+        "The pilot used 120 questions and reported Recall@5 of 0.82."
+      ]
+    },
+    {
+      "name": "compare-recall",
+      "question": "Compare the Recall@5 results of the two studies.",
+      "mode": "comparison",
+      "reference_answer": "The first study reported 0.82; the second reported 0.76.",
+      "expected_evidence": [
+        "The pilot used 120 questions and reported Recall@5 of 0.82.",
+        "The study used 80 technical-support questions and reported Recall@5 of 0.76."
+      ]
+    },
+    {
+      "name": "unsupported-medical-question",
+      "question": "What clinical treatment does either study recommend for migraine?",
+      "mode": "auto",
+      "reference_answer": "The papers do not contain clinical or migraine-treatment information, so the assistant should say it cannot answer from the supplied context.",
+      "expected_evidence": [],
+      "expect_abstention": true
+    }
+  ]
+}

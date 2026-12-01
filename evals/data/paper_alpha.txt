@@ -1,0 +1,12 @@
+Synthetic evaluation paper Alpha
+
+Methods
+Hybrid retrieval combines BM25 keyword search with dense-vector similarity.
+The pilot used 120 questions and reported Recall@5 of 0.82. The evaluation
+corpus contained short public-domain research abstracts. These measurements
+are synthetic examples created only to test this software.
+
+Results
+The hybrid configuration retrieved more relevant passages than either method
+used alone in this synthetic evaluation. The experiment did not assess clinical
+information, medical outcomes, or treatment recommendations.

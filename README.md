@@ -146,6 +146,41 @@ python scripts/ingest_cli.py --dir .\data\uploads
 Do not use the CLI key in a public deployment. The web app intentionally asks
 each visitor for their own key.
 
+## LLM evaluations
+
+The opt-in evaluation suite measures retrieval against expected evidence
+passages and uses the configured chat model to grade answer correctness,
+groundedness, completeness, and instruction-following. Its bundled papers and
+facts are synthetic test fixtures, not research findings.
+
+Set `OPENAI_API_KEY` and `PINECONE_API_KEY` in `.env` or the environment, then
+run from the repository root:
+
+```powershell
+python -m evals.run
+```
+
+The runner uploads the fixture documents to a uniquely named temporary
+Pinecone namespace, runs retrieval and answer generation, prints a JSON report,
+and deletes that namespace. Calls to embeddings, generation, and the LLM judge
+use your provider accounts and may incur charges. The judge model is the
+configured `chat_model`; its scores are useful signals, not a substitute for
+reviewing representative answers. The report includes retrieved passage text;
+handle saved reports with the same care as the evaluated documents.
+
+Use `--output .\eval-results.json` to save a report, `--dataset <path>` to use
+another JSON dataset, or `--min-quality` and `--min-evidence-recall` to adjust
+the pass thresholds. A report includes evidence recall@retrieval, per-dimension
+judge scores, retrieved sources, answers, and concise judge feedback. Exit code
+0 means both thresholds passed; 1 means a threshold was missed; 2 means the
+evaluation could not run.
+
+A dataset contains relative document paths and cases with a unique name,
+question, optional answer mode, reference answer, and exact expected evidence
+passages. An abstention case sets `expect_abstention` to `true` and leaves
+`expected_evidence` empty. Keep evaluation documents non-sensitive: retrieved
+content is sent to OpenAI for answer generation and grading.
+
 ## Collaboration
 
 Want to help build Research Buddy into an end-to-end product? Use the

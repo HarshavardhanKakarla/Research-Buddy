@@ -87,6 +87,16 @@ def answer_query(
         question, settings, source=source, section=section, namespace=namespace
     )
 
+    return answer_from_documents(question, docs, settings, mode=mode)
+
+
+def answer_from_documents(
+    question: str,
+    docs: List[Document],
+    settings: Settings,
+    mode: Mode = "auto",
+) -> StructuredAnswer:
+    """Generate an answer from already-retrieved documents."""
     if not docs:
         return StructuredAnswer(
             summary="No relevant content was found in the ingested documents "
